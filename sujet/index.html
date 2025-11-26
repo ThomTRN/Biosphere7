@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html>
+<title>Projet Biosphere7</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="w3.css">
+<link rel="stylesheet" href="http://www.informatics-tech.com/highlighter/prettify.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins">
+<script src='https://ajax.googleapis.com/ajax/libs/jquery/1.6.2/jquery.min.js' type='text/javascript'></script>
+<script src="http://www.informatics-tech.com/highlighter/prettify.js"></script>
+<script src="https://cdn.rawgit.com/google/code-prettify/master/loader/run_prettify.js?skin=desert"></script>
+<style>
+  pre.prettyprint {
+    background-color: black;
+    color: white;
+  }
+  li.L0, li.L1, li.L2, li.L3, li.L4,
+  li.L5, li.L6, li.L7, li.L8, li.L9 {
+    list-style-type: decimal;
+    background: black;
+  } 
+  table tr th,td{
+    border:1px solid black;
+  } 
+  body,h1,h2,h3,h4,h5 {font-family: "Poppins", sans-serif}
+  body {font-size:16px;}
+  .w3-half img{margin-bottom:-6px;margin-top:16px;opacity:0.8;cursor:pointer}
+  .w3-half img:hover{opacity:1}
+  pre.enLigne{display: inline;}
+</style>
+<body>
+
+  <!-- Sidebar/menu -->
+  <nav class="w3-sidebar w3-red w3-collapse w3-top w3-large w3-padding" style="z-index:3;width:300px;font-weight:bold;" id="mySidebar"><br>
+    <a href="javascript:void(0)" onclick="w3_close()" class="w3-button w3-hide-large w3-display-topleft" style="width:100%;font-size:22px">Close Menu</a>
+    <div class="w3-container">
+      <h3 class="w3-padding-64"><b>IUT de Bordeaux<br/>département Info</b></h3>
+    </div>
+    <div class="w3-bar-block">
+      <a href="#intro" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-white">Home</a> 
+      <a href="#jeu" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-white">Le Jeu</a> 
+      <a href="#gui" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-white">Testez !</a> 
+      <a href="#validez" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-white">Validez !</a> 
+      <a href="#ia" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-white">IA</a> 
+      <a href="#evaluation" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-white">Évaluation</a> 
+    </div>
+  </nav>
+
+  <!-- Top menu on small screens -->
+  <header class="w3-container w3-top w3-hide-large w3-red w3-xlarge w3-padding">
+    <a href="javascript:void(0)" class="w3-button w3-red w3-margin-right" onclick="w3_open()">&#9776;</a>
+    <span>Iut info BDX</span>
+  </header>
+
+  <!-- Overlay effect when opening sidebar on small screens -->
+  <div class="w3-overlay w3-hide-large" onclick="w3_close()" style="cursor:pointer" title="close side menu" id="myOverlay"></div>
+
+  <!-- !PAGE CONTENT! -->
+  <div class="w3-main" style="margin-left:340px;margin-right:40px">
+
+    <!-- Introduction -->
+    <div class="w3-container" style="margin-top:80px" id="intro">
+      <h1 class="w3-jumbo"><b>Projet Biosphere7</b></h1>
+      <!-- <h1 class="w3-xxxlarge w3-text-red"><b>sous-titre</b></h1> -->
+      <hr style="width:50px;border:5px solid red" class="w3-round">
+    </div>
+
+    <div class="w3-row-padding">
+      <div class="w3-half">
+        <p>Le projet Biosphere7 est votre second projet du module
+          d'algo-prog S1, après Odomo. L'objectif de ce projet est de
+          gagner de l'expérience en programmation, mais aussi en
+	  algorithmique.</p>
+      </div>
+
+      <div class="w3-half">
+        <img width=100% src="img/Biosphere2_Inside_big.jpg">
+	Biosphere2 (<a href="https://en.wikipedia.org/wiki/Biosphere_2#/media/File:Biosphere2_Inside_big.jpg">Colin Marquardt, Public Domain</a>)
+      </div>
+    </div>
+
+		<p>
+		  Le projet va se dérouler en deux phases :
+		  <ul>
+			<li>
+			  Phase 1 : coder les règles du jeu, c'est-à-dire
+			  les actions possibles pour un joueur.
+			  Le jeu comporte différents niveaux, que vous coderez
+			  l'un après l'autre.
+			  Cette phase se déroule individuellement.
+			  Elle prend fin le vendredi 19 décembre à 14h00.
+			</li>
+			<li>
+			  Phase 2 : coder deux intelligences artificielles (IA)
+			  pour l'un des niveaux du jeu.
+			  Cette phase se déroule en binôme, et se termine
+			  le vendredi 23 janvier à 13h00.
+			</li>
+		  </ul>
+		</p>
+		<p>Un <a href="https://moodle.u-bordeaux.fr/mod/forum/view.php?id=201915">forum</a> sur Moodle
+		  est disponible si vous avez des questions
+		  en dehors de vos séances de projet.
+		</p>
+		<p style="font-size:16px;background-color: black;color: white">
+		  Dans tout ce projet, vous devez être les seuls auteurs
+		  de votre code, et n'utiliser que des concepts
+		  vus en cours (memoTD et memoTP).
+		</p>
+        <p>À vous de jouer !</p>
+
+	<h2 id="jeu">1. Le Jeu</h2>
+
+	<h3>De Biosphere 2 à Biosphere 7</h3>
+    
+    <p>En 1987 a débuté la construction de
+      <a href="https://fr.wikipedia.org/wiki/Biosph%C3%A8re_II">Biosphere 2</a>, en Arizona.
+      Ce projet visait à expérimenter une base de vie autonome
+      pouvant inclure des humains,
+      sur Terre, pour pouvoir ensuite l'adapter sur d'autres planètes.
+      Deux missions furent menées : l'une de 2 ans entre 1991 et 1993, et
+      l'autre pendant 6 mois en 1994.
+      Cette expérience donna lieu a de nombreux rebondissements,
+      et mis en lumière la complexité d'équilibrer un tel système.
+    </p>
+
+    <p>
+      Pendant 50 ans quelques expériences similaires furent menées,
+      puis une série de projets "Biosphere" fût lancée,
+      aboutissant à Biosphere 6, un bâtiment sur Mars
+      abritant quelques espèces végétales de manière pérenne.
+    </p>
+
+    <p>
+      Puis le projet Biosphere 7 fût lancé, visant à utiliser
+      ces plantes pour aménager un bâtiment plus grand, qui
+      servira à y intégrer les premiers animaux.
+      Ce projet fût mis au point par une alliance entre deux consortiums,
+      que l'on nomme consortium rouge et consortium bleu.
+    </p>
+
+    <p>
+      Bien qu'alliés pour le financement de ce projet, chaque consortium
+      reste propriétaire de chaque plante qu'il met en place dans
+      Biosphere 7.
+      Les rouges et les bleus sont donc en concurrence pour obtenir
+      les plantes les plus productives.
+    </p>
+
+    <h3>Les règles</h3>
+
+      <p>
+      Le jeu Biosphere7 est un jeu de plateau. Il se joue sur un plateau de
+	  14 cases de côté, dont les lignes sont dénotées de 'a' à 'n',
+	  et les colonnes de 'A' à 'N'.
+	</p>
+        <img src="img/gui.png">
+	<p>
+	  Deux joueurs s'affrontent : le joueur rouge et le joueur bleu,
+	  chacun à leur tour. Ainsi un <em>tour de jeu</em> est uniquement constitué
+	  par une <em>action</em> d'un des deux joueurs. Le joueur rouge commence.
+	</p>
+	<p>
+	  Chaque case peut contenir une plante, appartenant à l'un des deux joueurs,
+	  et d'un certaine espèce donnée, par exemple un pommier.
+	  Chaque plante possède une certaine vitalité, entre 1 et 9.
+	  Par exemple une case peut contenir un pommier possédé par les bleus,
+	  avec une vitalité de 7.
+	</p>
+	<p>
+	  Le jeu comporte plusieurs niveaux (chacun ayant ses propres règles),
+	  de difficulté croissante :
+	  <ul>
+		<li>
+		  Niveau 1 : le plateau ne contient rien,
+		  et un pommier peut être posé en n'importe quelle case.
+		  Dans ce cas sa vitalité est de 1.
+		  Ce niveau ne comporte qu'un tour de jeu,
+		  ce sont donc les rouges qui jouent.
+		</li>
+		<li>
+		  Niveau 2 : cette fois-ci le plateau peut contenir
+		  d'autres pommiers, et le jeu comporte plusieurs tours de jeu.
+		  Ce ne sont pas forcément les rouges qui jouent.
+		  Le joueur ne peut pas planter un pommier sur
+		  une case qui en possède déjà un.
+		</li>
+		<li>
+		  Pour connaître les niveaux suivants, il vous faudra coder...
+		  On vous explique cela ci-dessous.
+		</li>
+	  </ul>
+	</p>
+
+    <h2 id="gui">2. Testez</h2>
+    
+    <p>
+	  Nous vous fournissons une interface graphique pour jouer à Biosphere7.
+	  Vous avez accès aux niveaux que vous avez validés uniquement,
+	  ainsi qu'au niveau suivant (celui que vous tentez de valider).
+	</p>
+
+	<p>
+	  Pour cela rendez-vous dans votre <em>dossier de projet</em>&nbsp;:
+	  <b>~/mnt-remise/biosphere7/info_s1/votre_login</b>. Vous y trouverez&nbsp;:
+	  <ul>
+		<li>
+		  <b>regles-niveau-1.txt</b> : les règles du niveau 1. À chaque
+		  nouveau niveau validé, un tel fichier sera ajouté.
+		</li>
+		<li>
+		  <b>play.sh</b> :
+		  un script pour lancer le jeu, soit en mode graphique,
+		  soit en mode texte (voir ci-dessous). En fin de partie,
+		  l'<em>historique</em> est affiché dans la console.
+		</li>
+		<li>
+		   <b>depot/</b> : votre <em>code source</em>, à faire valider.
+		   Voir <a href="#validez">la section "Validez"</a> ci-dessous.
+		</li>
+	  </ul>
+	</p>
+	
+	<p>
+	  <img width="50px" src="img/attention.png">
+	  Le fait de <b>gagner une partie</b> dans le jeu
+	  (en mode graphique ou en mode texte) n'a rien à
+	  voir avec le fait de <b>valider un niveau</b>.
+	  L'interface graphique est juste là pour vous aider à comprendre les
+	  règles du niveau que vous essayez de valider.
+	  Elle ne fait pas tourner votre code : les niveaux y sont déjà codés
+	  de manière correcte pour que vous puissiez tester leur compréhension.
+	</p>
+
+	<h3>Lancer l'interface graphique</h3>
+
+    <p>
+      <img width="50px" src="img/attention.png">
+      Attention, l'interface graphique n'est disponible que depuis
+      les machines de l'IUT&nbsp;!
+    </p>
+	<p>
+	  Pour lancer l'interface graphique, il vous suffit, dans un terminal,
+	  de vous placer dans votre dossier de projet, puis de lancer la commande :
+	  <pre>./play.sh 1</pre> pour une partie au niveau 1.
+	</p>
+	<p>
+	  Dans cette interface, vous cliquez sur les cases pour y planter une plante.
+	  En particulier&nbsp;:
+	  <ul>
+		<li>vous jouez toujours le joueur rouge,</li>
+		<li>le joueur bleu est une IA qui joue de manière correcte.</li>
+	  </ul>
+	</p>
+
+	<h3>Lancer l'interface texte</h3>
+
+    <p>Vous pouvez aussi jouer via une interface texte,
+      avec l'option <tt>-t</tt> : <pre>./play.sh -t 1</pre>
+      L'intérêt est de pouvoir jouer depuis l'extérieur de l'IUT,
+      en vous <a href="https://intranet.iut.u-bordeaux.fr/main/doku.php?id=etudiant:departement:info:serveurssshftps">connectant sur un serveur ssh</a>.
+      En effet on ne peut pas lancer l'interface graphique sur
+      une machine externe à l'IUT.
+    </p>
+
+
+    <h2 id="validez">3. Validez</h2>
+
+	<h3>Coder les actions possibles</h3>
+	
+    <p>
+	  Pour valider un niveau, vous devez implémenter la méthode <b>actionsPossibles</b> de la classe <b>JoueurBiosphere7</b>&nbsp;:
+<pre class="prettyprint">
+    /**
+     * Cette méthode renvoie, pour un plateau donné et un joueur donné, toutes
+     * les actions possibles pour ce joueur.
+     *
+     * @param plateau le plateau considéré
+     * @param couleurJoueur couleur du joueur
+     * @param niveau le niveau de la partie à jouer
+     * @return l'ensemble des actions possibles
+     */
+    @Override
+    public String[] actionsPossibles(Case[][] plateau, char couleurJoueur, int niveau) {...}
+</pre>
+	  Cette fonction <b>actionsPossibles</b> doit renvoyer toutes les actions possibles
+	  pour le joueur (rouge si <tt>couleurJoueur</tt> vaut <tt>'R'</tt>, bleu si elle vaut <tt>'B'</tt>) à partir du plateau donné en paramètre,
+	  et pour les règles du niveau que vous êtes en train de valider (<tt>niveau</tt> vaut 1 au début).
+	</p>
+	<p>
+	  Plus précisément, elle renvoie des <em>actions-mesures</em> de la forme
+	  "PnK,4,7" qui indiquent :
+	  <ul>
+		<li>une action, ici "PnK" qui consiste à planter un pommier ("P") sur la case (n,K),</li>
+		<li>la somme des vitalités des plantes rouges sur le plateau après l'action (ici 4),
+		<li>la somme des vitalités des plantes bleues sur le plateau après l'action (ici 7).
+	  </ul>
+	</p>
+	<p>
+	  <b>Pour le niveau 1</b>, on démarre toujours d'un plateau vide, donc :
+	  <ul>
+		<li>les actions possibles sont la plantation d'un pommier par le joueur rouge sur n'importe quelle case, </li>
+		<li>il y a ensuite 1 point de vitalité rouge et 0 bleu,</li>
+		<li>donc <tt>actionsPossibles()</tt> doit renvoyer le tableau (dans un ordre quelconque) : <br/>
+	  <tt>["PaA,1,0", "PaB,1,0", "PaC,1,0", ..., "PnN,1,0"]</tt>.</li>
+	  </ul>
+	</p>
+
+	<h3>Fichiers fournis</h3>
+
+	<p>
+	  Vous trouverez dans Projets/Biosphere7
+	  un projet NetBeans zippé, <a href="../biosphere7.zip">biosphere7.zip</a>,
+	  que vous importerez dans NetBeans.
+	</p>
+	
+	<p>
+	  Nous vous fournissons le fichier <b>JoueurBiosphere7.java</b>,
+	  que vous devez corriger (il y a un bug).
+	  Il utilise quelques fonctions utilitaires dans <b>Utils.java</b> et les autres classes.
+<pre class="prettyprint">
+package biosphere7;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+/**
+ * Joueur implémentant les actions possibles à partir d'un plateau, pour un
+ * niveau donné.
+ */
+public class JoueurBiosphere7 implements IJoueurBiosphere7 {
+
+    /**
+     * Cette méthode renvoie, pour un plateau donné et un joueur donné, toutes
+     * les actions possibles pour ce joueur.
+     *
+     * @param plateau le plateau considéré
+     * @param couleurJoueur couleur du joueur
+     * @param niveau le niveau de la partie à jouer
+     * @return l'ensemble des actions possibles
+     */
+    @Override
+    public String[] actionsPossibles(Case[][] plateau, char couleurJoueur, int niveau) {
+        // afficher l'heure de lancement
+        SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss.SSS");
+        System.out.println("actionsPossibles : lancement le " + format.format(new Date()));
+        // se préparer à stocker les actions possibles
+        ActionsPossibles actions = new ActionsPossibles();
+        // calculer les vitalités sur le plateau initial
+        Vitalites vitalites = vitalitesPlateau(plateau);
+        // ajout des actions "planter pommier"
+        for (int lig = 0; lig < Coordonnees.NB_LIGNES; lig++) {
+            for (int col = 1; col < Coordonnees.NB_COLONNES; col++) {
+                Coordonnees coord = new Coordonnees(lig, col);
+                ajoutActionPlanter(coord, actions, vitalites, couleurJoueur);
+            }
+        }
+        System.out.println("actionsPossibles : fin");
+        return actions.nettoyer();
+    }
+
+    /**
+     * Somme des vitalités des plantes de chaque joueur sur le plateau.
+     *
+     * @param plateau le plateau
+     * @return la somme des vitalités des plantes de chaque joueur
+     */
+    static Vitalites vitalitesPlateau(Case[][] plateau) {
+        // TODO il y en aura besoin à un moment !
+        return new Vitalites(0, 0);
+    }
+
+    /**
+     * Ajout d'une action de plantation de pommier dans l'ensemble des actions
+     * possibles.
+     *
+     * @param coord coordonnées de la case où planter le pommier
+     * @param actions l'ensemble des actions possibles (en construction)
+     * @param vitalites la somme des vitalités sur le plateau avant de jouer l'action
+     * @param couleur la couleur du pommier à ajouter
+     */
+    void ajoutActionPlanter(Coordonnees coord, ActionsPossibles actions,
+            Vitalites vitalites, char couleur) {
+        String action = "P" + coord.carLigne() + coord.carColonne() + "," 
+                + (vitalites.vitalitesRouge + 1) + ","
+                + (vitalites.vitalitesBleu);
+        actions.ajouterAction(action);
+    }
+}
+</pre>
+	</p>
+
+	<p>
+	  Pour le niveau 1 le plateau n'a pas besoin d'être lu car il est toujours le même.
+	  Ça ne sera pas le cas pour les niveaux suivants.
+	  Le plateau est stocké dans un tableau à 2 dimensions : <b>Case[][] plateau</b>.
+	  Chaque case de ce tableau contient un objet de type <b>Case</b>,
+	  permettant de connaître toutes les informations sur l'état de la case :
+	  <ul>
+		<li>
+		  <b>char espece;</b> indique l'espèce de la plante présente sur la case ('P' pour un pommier), et vaut <tt>Case.CAR_VIDE</tt> s'il n'y a pas de plante sur cette case.
+		</li>
+		<li>
+		  <b>char couleur;</b> indique la couleur de la plante : <tt>'R'</tt> pour les rouges, <tt>'B'</tt> pour les bleus.
+		</li>
+		<li>
+		  <b>int vitalite;</b> représente la vitalité de la plante, entre 1 et 9.
+		</li>
+		<li>
+		  <b>int nature;</b> sera utilisé dans des niveaux supérieurs.
+		</li>
+	  </ul>
+	</p>
+
+	<p>
+	  <img width="50px" src="img/attention.png">
+	  Ne vous fiez pas à l'affichage :
+	  une case vide possède une couleur et une vitalité,
+	  même si elles ne sont pas affichées.
+	  Pour tester si une case est vide, il faut impérativement
+	  tester si son <tt>espece</tt> vaut <tt>Case.CAR_VIDE</tt>.
+	  C'est ce que fait la méthode <tt>plantePresente()</tt> de la
+	  classe <tt>Case</tt> : utilisez donc cette méthode.
+	</p>
+	
+	<h3>Tests unitaires</h3>
+	
+<p>
+La classe <b>JoueurBiosphere7Test</b> contient des tests unitaires de base pour
+permettre de tester votre implémentation de la fonction <tt>actionsPossibles()</tt>, pour les deux premiers niveaux.</p>
+<p>
+<b>Ils devront être complétés tout au long de votre projet</b>.
+En particulier vous <b>devez</b> écrire une fonction de test pour
+la méthode <tt>actionsPossibles()</tt> pour chaque niveau,
+comme cela vous est proposé pour les deux premiers niveaux,
+et <b>garder les tests des niveaux précédents</b> (même s'ils ne passent plus).
+Tenez également à jour les tests unitaires des autres classes.
+La classe <b>JoueurBiosphere7Test</b> devra être livrée à chaque tentative de validation.
+Ces éléments seront pris en compte lors de l'évaluation de votre projet.
+	</p>
+<p>Par exemple dans votre code validant le niveau 1,
+  vous devez avoir&nbsp;:
+<pre class="prettyprint">
+@Test
+public void testActionsPossibles() {
+    testActionsPossibles_niveau1();
+}
+</pre>
+et pour celui validant le niveau 2&nbsp;:
+<pre class="prettyprint">
+@Test
+public void testActionsPossibles() {
+    // testActionsPossibles_niveau1();
+    testActionsPossibles_niveau2();
+}
+</pre>
+etc.
+Pour chaque niveau vous proposerez au moins un plateau permettant
+d'y tester les règles de ce niveau, comme proposé 
+pour les deux premiers niveaux.
+</p>
+    <p>
+      Ainsi le codage d'un niveau doit se dérouler comme ceci&nbsp;:
+      <ol>
+	<li>lire les règles du niveau N.</li>
+	<li>coder la méthode <tt>testActionsPossibles_niveauN()</tt> avec un plateau <tt>PLATEAU_NIVEAUN</tt>. Ce test ne doit pas passer.</li>
+	<li>coder <tt>actionsPossibles()</tt> jusqu'à ce que les tests passent.</li>
+	<li>déposer votre code pour le valider (ci-dessous).</li>
+	<li>si votre code n'est pas validé, modifier vos tests unitaires pour prendre en compte le cas problématique. Vos tests ne doivent plus passer. Reprendre à l'étape 3.</li>
+      </ol>
+    </p>
+
+
+	<h3>Déposer pour valider</h3>
+	
+	<p>
+	  Une fois que vous aurez implémenté et testé les règles d'un niveau, et que voulez
+	  le valider, copiez votre répertoire <tt>biosphere7</tt> (dans <tt>src</tt>) dans votre dépôt,
+	  sur <tt>~/mnt-remise/biosphere7/info_s1/votre_login/depot</tt>. Dans ce dossier vous devez :
+	  <ul>
+		<li>déposer votre code source, c'est-à-dire votre dossier <tt>biosphere7/</tt> contenant :
+		  <ul>
+			<li><b>IJoueurBiosphere7.java</b> : l'interface à implémenter. NE PAS MODIFIER.</li>
+			<li><b>JoueurBiosphere7.java</b> : votre classe implémentant l'interface IJoueurBiosphere7.</li>
+			<li><b>Case.java</b> : la classe stockant les données d'une case du plateau. NE PAS MODIFIER.</li>
+			<li><b>Utils.java</b> : classe contenant quelques fonctions utiles. NE PAS MODIFIER.</li>
+			<li><b>Coordonnees.java</b> : classe permettant de stocker et manipuler des coordonnées. NE PAS MODIFIER.</li>
+			<li><b>ActionsPossibles.java</b> : classe gérant un ensemble d'actions possibles (ajout, etc).</li>
+			<li><b>Vitalites.java</b> : classe permettant de stocker une paire de vitalités (celles des plantes des rouges et de celles des bleus).</li>
+			<li><b>JoueurBiosphere7Test.java</b> : tests unitaires, comme décrit ci-dessus.</li>
+			<li>vos autres classes, éventuellement.</li>
+		  </ul>
+		<li>supprimer le fichier <tt>sortie.log</tt> s'il existe (cf ci-dessous)
+	  </ul>
+	  Votre code sera analysé quelques secondes plus tard.
+	  L'analyse consiste à lancer actionsPossibles() sur un certain
+	  nombre de cas de tests (plateau et couleur de joueur) et à analyser
+	  le tableau String[] de retour à chaque fois.
+	  Dans votre code, vous pouvez (ou non) modifier le plateau
+	  passé en paramètre : sa valeur n'est pas testée après l'appel.
+	</p>
+	<p>
+	  Vous trouverez dans votre dépôt le résultat des tests de validation :
+	  <ul>
+		<li>un fichier <b>sortie.log</b> est généré, et contient ce que votre
+		  programme a écrit via System.out.println().</li>
+		<li>à la fin du fichier sortie.log un message vous indique
+		  le résultat de l'évaluation.
+		</li>
+		<li>si l'évaluation a réussi,
+		  un fichier <b>regles-niveau-N.txt</b> est apparu
+		  pour le prochain niveau N à valider.
+		  Remarquez que c'est déjà le cas pour le niveau 1 :
+		  vous avez déjà validé automatiquement le niveau 0.
+		<li>si la compilation de votre programme a échoué,
+		  un fichier <b>compilation.log</b> est généré, vous indiquant les erreurs
+		  de compilation.</li>
+	  </ul>	  
+	</p>
+
+		<p>
+		  <img width="50px" src="img/attention.png">
+		  Quand vous avez validé un niveau, vous devez versionner
+		  votre code sur votre dépôt git,
+		  comme expliqué dans le tutoriel git.
+		  Vous pourrez ainsi y revenir si vous partez dans une mauvaise direction
+		  pour coder le niveau suivant.
+		  En particulier dès que votre code valide le niveau N,
+		  vous devez :
+		  <ul>
+		    <li>le versionner (<tt>git add/commit/push</tt>),</li>
+		    <li>lui associer le tag <tt>niveauN</tt> (<tt>git tag/push</tt>).
+		  </ul>
+	</p>
+
+	<p>
+	  Des <a href="https://www.iut.u-bordeaux.fr/info-dev/biosphere7/s1/">statistiques</a> sur le nombre d'étudiants
+	  ayant atteint chaque niveau sont également disponibles.
+	</p>
+
+	<h3>Revalider</h3>
+    <p>
+      Vous pouvez vérifier que votre code passe toujours
+      votre dernier niveau validé
+      (typiquement, lorsque vous nettoyez votre code une fois
+      qu'il a validé un niveau).
+      Pour cela, il faut placer un fichier vide nommé <b>revalider.txt</b>
+      dans votre dossier <b>depot</b>.
+      Vous pouvez aussi préciser dans ce fichier quel niveau
+      vous souhaitez revalider, en mettant le numéro du niveau
+      sur la première ligne.
+    </p>
+
+    <p>
+      Toute validation est définitive, donc si votre code ne passe pas
+      une revalidation, vous restez tout de même au dernier niveau validé.
+    </p>
+
+    <p>
+      Supprimez le fichier <b>revalider.txt</b> pour repasser en mode
+      validation classique.
+    </p>
+
+    <h2 id="ia">4. IA</h2>
+
+	<p>
+	  Cette partie sera accessible lors de la phase 2 du projet.
+	</p>
+	
+    <h2 id="evaluation">5. Évaluation</h2>
+
+	Voici le barême pour l'évaluation du projet :
+	<ul>
+	  <li>
+		Phase 1 : 20 points
+		<ul>
+		  <li>
+			niveau atteint : 7 points.
+		  </li>
+		  <li>
+		    qualité du code et des algorithmes : 13 points. En voici les critères :
+		    <ul>
+		      <li>découpage en fonctions et en classes</li>
+		      <li>propreté du code (indentation, absence de code mort, etc)</li>
+		      <li>documentation et commentaires</li>
+		      <li>nommage des variables, attributs, fonctions, classes, etc</li>
+		      <li>algorithmes pertinents, lisibles, efficaces et corrects</li>
+		      <li>tests unitaires : couverture, adéquation</li>
+		      <li>git : utilisation telle que décrite ci-dessus</li>
+		    </ul>
+		  </li>
+		</ul>
+	  </li>
+	  <li>
+		Phase 2 : 20 points
+		<ul>
+		  <li>
+		    rapport : 10 points
+		  </li>
+		  <li>
+		    progression : 2 points
+		    <ul>
+		      <li>semaine du 5 janvier : au moins une simulation (pour une des deux IA)</li>
+		      <li>semaine du 12 janvier : deux IA différentes par binôme dans les simulations</li>
+		    </ul>
+		  </li>
+		  <li>
+		    classement en finale : 8 points.
+		    Ici les points ne sont pas directement proportionnels
+		    au classement, mais fixés selon certains seuils
+		    (absence de disqualification, meilleur que le tâcheron,
+		    etc). 
+		  </li>
+		</ul>
+	  </li>
+	</ul>
+	
+  </div> <!-- w3-main -->
+</body>
+</html>
