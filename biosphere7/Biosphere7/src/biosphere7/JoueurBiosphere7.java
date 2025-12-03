@@ -29,7 +29,7 @@ public class JoueurBiosphere7 implements IJoueurBiosphere7 {
         Vitalites vitalites = vitalitesPlateau(plateau);
         // ajout des actions "planter pommier"
         for (int lig = 0; lig < Coordonnees.NB_LIGNES; lig++) {
-            for (int col = 1; col < Coordonnees.NB_COLONNES; col++) {
+            for (int col = 0; col < Coordonnees.NB_COLONNES; col++) {
                 Coordonnees coord = new Coordonnees(lig, col);
                 ajoutActionPlanter(coord, actions, vitalites, couleurJoueur);
             }
@@ -46,7 +46,18 @@ public class JoueurBiosphere7 implements IJoueurBiosphere7 {
      */
     static Vitalites vitalitesPlateau(Case[][] plateau) {
         // TODO il y en aura besoin à un moment !
-        return new Vitalites(0, 0);
+        int SommeRouges = 0;
+        int SommeBleus = 0;
+        for (int i = 0; i < plateau.length; i++) {
+            for (int j = 0; j < plateau[i].length; j++) {
+                if (plateau[i][j].couleur == Case.CAR_ROUGE) {
+                    SommeRouges = SommeRouges + plateau[i][j].vitalite;
+                } else if (plateau[i][j].couleur == Case.CAR_BLEU) {
+                    SommeBleus = SommeBleus + plateau[i][j].vitalite;
+                }
+            }
+        }
+        return new Vitalites(SommeRouges, SommeBleus);
     }
 
     /**
@@ -55,14 +66,17 @@ public class JoueurBiosphere7 implements IJoueurBiosphere7 {
      *
      * @param coord coordonnées de la case où planter le pommier
      * @param actions l'ensemble des actions possibles (en construction)
-     * @param vitalites la somme des vitalités sur le plateau avant de jouer l'action
+     * @param vitalites la somme des vitalités sur le plateau avant de jouer
+     * l'action
      * @param couleur la couleur du pommier à ajouter
      */
     void ajoutActionPlanter(Coordonnees coord, ActionsPossibles actions,
             Vitalites vitalites, char couleur) {
-        String action = "P" + coord.carLigne() + coord.carColonne() + "," 
-                + (vitalites.vitalitesRouge + 1) + ","
-                + (vitalites.vitalitesBleu);
-        actions.ajouterAction(action);
+        if (coord) {
+            String action = "P" + coord.carLigne() + coord.carColonne() + ","
+                    + (vitalites.vitalitesRouge + 1) + ","
+                    + (vitalites.vitalitesBleu);
+            actions.ajouterAction(action);
+        }
     }
 }

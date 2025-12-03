@@ -561,6 +561,34 @@ pour les deux premiers niveaux.
       validation classique.
     </p>
 
+	<h3>Premiers niveaux</h3>
+    <p>
+      Voici quelques indications pour vous lancer sur les premiers niveaux.
+
+      <h4>Niveau 1</h4>
+      Le niveau 1 est presqu'entièrement codé, mais un bug subsiste.
+      Dans la méthode <tt>testActionsPossibles</tt> de <tt>JoueurBiosphere7Test</tt>,
+      décommentez l'appel aux tests du niveau 1 et lancez les tests :
+      il manque notamment l'action "PaA,1,0", alors que "PaB,1,0" est bien
+      présente, c'est donc peut-être la double boucle qui oublie certaines
+      cases...
+
+      <h4>Niveau 2</h4>
+      Au niveau 2, le plateau à partir duquel vous devez lister les actions
+      possibles n'est plus forcément vide, et vous ne jouez pas forcément
+      le joueur rouge. Il vous faut donc :
+      <ul>
+	<li>compter les vitalités rouges et bleues sur le plateau initial :
+	  c'est l'objectif de la fonction <tt>vitalitesPlateau()</tt>,
+	  qu'il vous faut coder (des tests sont fournis).</li>
+	<li>conditionner l'ajout d'une action "planter" au fait que la case est
+	  vide (rappel : la méthode <tt>plantePresente()</tt> de la classe
+	  <tt>Case</tt> peut vous aider). </li>
+	<li>adapter la fonction <tt>ajoutActionPlanter()</tt> pour qu'elle
+	  prenne en compte la couleur.</li>
+      </ul>
+    </p>
+    
     <h2 id="ia">4. IA</h2>
 
 	<p>
