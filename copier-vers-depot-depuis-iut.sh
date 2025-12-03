@@ -5,9 +5,9 @@
 # 2 variables à régler :
 
 # votre identifiant (exemple : ogauwin) :
-IDENTIFIANT=votreidentifiant
+IDENTIFIANT=thotran
 # chemin vers le répertoire de votre projet NetBeans, sur votre compte (là où se trouvent src/ et test/) :
-REP_NETBEANS="/chemin/vers/code"
+REP_NETBEANS="/mnt/netta/users/thotran/Documents/S1/R1.01/GitPush/biosphere7/biosphere7/biosphere7/Biosphere7"
 
 # ce qui suit n'a pas besoin d'être modifié :
 
