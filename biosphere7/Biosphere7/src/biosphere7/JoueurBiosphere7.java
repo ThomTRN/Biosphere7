@@ -31,7 +31,9 @@ public class JoueurBiosphere7 implements IJoueurBiosphere7 {
         for (int lig = 0; lig < Coordonnees.NB_LIGNES; lig++) {
             for (int col = 0; col < Coordonnees.NB_COLONNES; col++) {
                 Coordonnees coord = new Coordonnees(lig, col);
-                ajoutActionPlanter(coord, actions, vitalites, couleurJoueur);
+                if (Case.CAR_VIDE == plateau[lig][col].espece) { //Si y a la plante présente
+                    ajoutActionPlanter(coord, actions, vitalites, couleurJoueur);
+                }
             }
         }
         System.out.println("actionsPossibles : fin");
@@ -72,11 +74,26 @@ public class JoueurBiosphere7 implements IJoueurBiosphere7 {
      */
     void ajoutActionPlanter(Coordonnees coord, ActionsPossibles actions,
             Vitalites vitalites, char couleur) {
-        if (coord) {
+        if (couleur == Case.CAR_ROUGE) {
             String action = "P" + coord.carLigne() + coord.carColonne() + ","
                     + (vitalites.vitalitesRouge + 1) + ","
                     + (vitalites.vitalitesBleu);
             actions.ajouterAction(action);
+        } else if (couleur == Case.CAR_BLEU) {
+            String action = "P" + coord.carLigne() + coord.carColonne() + ","
+                    + (vitalites.vitalitesRouge ) + ","
+                    + (vitalites.vitalitesBleu + 1);
+            actions.ajouterAction(action);
         }
     }
+    
+    
+    void ajoutActionCouper(Coordonnees coord, ActionsPossibles actions, Vitalites vitalites, char couleur) {
+        if (Case.CAR_VIDE = ) {
+            
+        }
+    }
+    
+    
+    
 }
