@@ -118,13 +118,13 @@ public class JoueurBiosphere7 implements IJoueurBiosphere7 {
         
         if (Case.CAR_ROUGE == plateau[lig][col].couleur) {
             String action = "C" + coord.carLigne() + coord.carColonne() + ","
-                    + (vitalites.vitalitesRouge - plateau[lig][col].vitalite) + ","
-                    + (vitalites.vitalitesBleu);
+                    + (vitalites.vitalitesRouge - plateau[lig][col].vitalite + BonusRouge) + ","
+                    + (vitalites.vitalitesBleu + BonusBleu);
             actions.ajouterAction(action);
         } else if (Case.CAR_BLEU == plateau[lig][col].couleur){
             String action = "C" + coord.carLigne() + coord.carColonne() + ","
-                    + (vitalites.vitalitesRouge) + ","
-                    + (vitalites.vitalitesBleu - plateau[lig][col].vitalite);
+                    + (vitalites.vitalitesRouge + BonusRouge) + ","
+                    + (vitalites.vitalitesBleu - plateau[lig][col].vitalite + BonusBleu);
             actions.ajouterAction(action);
         }
     }
