@@ -1,6 +1,7 @@
 package biosphere7;
 
 import java.text.SimpleDateFormat;
+import java.util.Arrays;
 import java.util.Date;
 
 /**
@@ -89,8 +90,32 @@ public class JoueurBiosphere7 implements IJoueurBiosphere7 {
         }
     }
     
-    
+    /**
+     * 
+     * @param coord
+     * @param actions
+     * @param vitalites
+     * @param lig
+     * @param col
+     * @param plateau 
+     */
     void ajoutActionCouper(Coordonnees coord, ActionsPossibles actions, Vitalites vitalites, int lig, int col, Case[][] plateau) {
+        int BonusRouge = 0;
+        int BonusBleu = 0;
+        int TailleLigne = plateau.length;
+        int TailleColonne = plateau[0].length;
+        Coordonnees[] casesContour = voisines(coord, TailleLigne);
+        for (Coordonnees i : casesContour) {
+            Case caseActive = plateau[i.ligne][i.colonne];
+            if (caseActive.espece != Case.CAR_VIDE && caseActive.vitalite < 9) {
+                if (caseActive.couleur == Case.CAR_ROUGE) {
+                    BonusRouge++;
+                } else if (caseActive.couleur == Case.CAR_BLEU){
+                    BonusBleu++;
+                }
+            }
+        }
+        
         if (Case.CAR_ROUGE == plateau[lig][col].couleur) {
             String action = "C" + coord.carLigne() + coord.carColonne() + ","
                     + (vitalites.vitalitesRouge - plateau[lig][col].vitalite) + ","
@@ -102,6 +127,41 @@ public class JoueurBiosphere7 implements IJoueurBiosphere7 {
                     + (vitalites.vitalitesBleu - plateau[lig][col].vitalite);
             actions.ajouterAction(action);
         }
+    }
+    
+    
+    /**
+     * Renvoie les coordonnées de la case suivante, en suivant une direction
+     * donnée.
+     *
+     * @param c coordonnées de la case d'origine
+     * @param d la direction à suivre
+     * @return les coordonnées de la case suivante
+     */
+    static Coordonnees suivante(Coordonnees c, Direction d) {
+        return new Coordonnees(c.ligne + Direction.mvtVertic(d), 
+                c.colonne + Direction.mvtHoriz(d));
+    }
+    
+    /**
+     * Retourne les coordonnées de toutes les cases voisines.
+     * 
+     * @param coord coordonnées de la case considérée
+     * @param taille taille du plateau (carré)
+     * @return les coordonnées de toutes les cases voisines
+     */
+    static Coordonnees[] voisines(Coordonnees coord, int taille) {
+        Coordonnees[] voisines = new Coordonnees[4];
+        int nbVoisines = 0;
+
+        for (int i = 0; i < Direction.cardinales().length; i++) {
+            Coordonnees cibles = suivante(coord, Direction.cardinales()[i]);
+            if (cibles.ligne >= 0 && cibles.ligne < taille && cibles.colonne >= 0 && cibles.colonne < taille) {
+                voisines[nbVoisines] = cibles;
+                nbVoisines++;
+            }
+        }
+        return Arrays.copyOf(voisines, nbVoisines);
     }
 
 }
