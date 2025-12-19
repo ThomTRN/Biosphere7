@@ -33,7 +33,7 @@ public class JoueurBiosphere7 implements IJoueurBiosphere7 {
             for (int col = 0; col < Coordonnees.NB_COLONNES; col++) {
                 Coordonnees coord = new Coordonnees(lig, col);
                 if (Case.CAR_VIDE == plateau[lig][col].espece) { //Si y a la plante présente
-                    ajoutActionPlanter(coord, actions, vitalites, couleurJoueur);
+                    ajoutActionPlanter(coord, actions, vitalites, couleurJoueur, plateau);
                 } else {
                     ajoutActionCouper(coord, actions, vitalites, lig, col, plateau);
                 }
@@ -76,16 +76,28 @@ public class JoueurBiosphere7 implements IJoueurBiosphere7 {
      * @param couleur la couleur du pommier à ajouter
      */
     void ajoutActionPlanter(Coordonnees coord, ActionsPossibles actions,
-            Vitalites vitalites, char couleur) {
+            Vitalites vitalites, char couleur, Case[][] plateau) {
+        
+        int bonusVitalite = 0;
+        if (plateau != null) {
+            Coordonnees[] voisins = voisines(coord, plateau.length);
+            for (Coordonnees i : voisins) {
+                if (plateau[i.ligne][i.colonne].espece != Case.CAR_VIDE) {
+                    bonusVitalite++;
+                }
+            }
+        }
+        int vitalitePlante = 1 + bonusVitalite;
+        
         if (couleur == Case.CAR_ROUGE) {
             String action = "P" + coord.carLigne() + coord.carColonne() + ","
-                    + (vitalites.vitalitesRouge + 1) + ","
+                    + (vitalites.vitalitesRouge + vitalitePlante) + ","
                     + (vitalites.vitalitesBleu);
             actions.ajouterAction(action);
         } else if (couleur == Case.CAR_BLEU) {
             String action = "P" + coord.carLigne() + coord.carColonne() + ","
-                    + (vitalites.vitalitesRouge ) + ","
-                    + (vitalites.vitalitesBleu + 1);
+                    + (vitalites.vitalitesRouge) + ","
+                    + (vitalites.vitalitesBleu + vitalitePlante);
             actions.ajouterAction(action);
         }
     }
