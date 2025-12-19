@@ -145,13 +145,14 @@ public class JoueurBiosphere7 implements IJoueurBiosphere7 {
     }
 
     /**
-     *
-     * @param coord
-     * @param actions
-     * @param vitalites
-     * @param lig
-     * @param col
-     * @param plateau
+     * Fonction qui permet de couper une plante
+     * @param coord coordonnées de la case où planter le pommier
+     * @param actions l'ensemble des actions possibles (en construction)
+     * @param vitalites la somme des vitalités sur le plateau avant de jouer
+     * l'action
+     * @param lig une ligne
+     * @param col une colonne
+     * @param plateau le plateau considéré
      */
     void ajoutActionCouper(Coordonnees coord, ActionsPossibles actions, Vitalites vitalites, int lig, int col, Case[][] plateau) {
         int BonusRouge = 0;
@@ -215,6 +216,32 @@ public class JoueurBiosphere7 implements IJoueurBiosphere7 {
             }
         }
         return Arrays.copyOf(voisines, nbVoisines);
+    }
+    
+    /**
+     * Fonction qui permet d'ajouter l'action fertiliser
+     * @param coord coordonnées de la case où planter le pommier
+     * @param actions l'ensemble des actions possibles (en construction)
+     * @param vitalites la somme des vitalités sur le plateau avant de jouer
+     * l'action
+     * @param lig une ligne
+     * @param col une colonne
+     * @param plateau le plateau considéré
+     */
+    static void ajoutActionFertiliser(Coordonnees coord, ActionsPossibles actions, Vitalites vitalites, int lig, int col, Case[][] plateau) {
+        Case planteCible = plateau[lig][col];
+        
+        // Calcul du bonus selon la catégorie
+        int points = 0;
+        char cat = planteCible.espece;
+        
+        if (cat == 'P' || cat == 'S') {
+            points = 1;
+        } else if (cat == 'B') {
+            points = 2;
+        } else if (cat == 'D' || cat == 'T' || cat == 'H') {
+            points = 3;
+        }
     }
 
 }
