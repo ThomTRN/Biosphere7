@@ -82,7 +82,10 @@ public class JoueurBiosphere7 implements IJoueurBiosphere7 {
         if (plateau != null) {
             Coordonnees[] voisins = voisines(coord, plateau.length);
             for (Coordonnees i : voisins) {
-                if (plateau[i.ligne][i.colonne].espece != Case.CAR_VIDE) {
+                Case caseVoisine = plateau[i.ligne][i.colonne];
+                boolean PlantePrésente = (caseVoisine.espece != Case.CAR_VIDE);
+                boolean PlanteJoueur = (caseVoisine.couleur == couleur);
+                if (PlantePrésente && PlanteJoueur) {
                     bonusVitalite++;
                 }
             }
