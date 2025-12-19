@@ -55,10 +55,12 @@ public class JoueurBiosphere7 implements IJoueurBiosphere7 {
         int SommeBleus = 0;
         for (int i = 0; i < plateau.length; i++) {
             for (int j = 0; j < plateau[i].length; j++) {
-                if (plateau[i][j].couleur == Case.CAR_ROUGE) {
-                    SommeRouges = SommeRouges + plateau[i][j].vitalite;
-                } else if (plateau[i][j].couleur == Case.CAR_BLEU) {
-                    SommeBleus = SommeBleus + plateau[i][j].vitalite;
+                if (plateau[i][j].espece != Case.CAR_VIDE) { 
+                    if (plateau[i][j].couleur == Case.CAR_ROUGE) {
+                        SommeRouges += plateau[i][j].vitalite;
+                    } else if (plateau[i][j].couleur == Case.CAR_BLEU) {
+                        SommeBleus += plateau[i][j].vitalite;
+                    }
                 }
             }
         }
@@ -77,42 +79,79 @@ public class JoueurBiosphere7 implements IJoueurBiosphere7 {
      */
     void ajoutActionPlanter(Coordonnees coord, ActionsPossibles actions,
             Vitalites vitalites, char couleur, Case[][] plateau) {
-        
+
+        Coordonnees[] voisinsDirects = voisines(coord, plateau.length);
+
+        int nbVoisinsOccupes = 0;
+        for (Coordonnees i : voisinsDirects) {
+            // Sécurité : on compte seulement les VRAIES plantes
+            if (plateau[i.ligne][i.colonne].espece != Case.CAR_VIDE) {
+                nbVoisinsOccupes++;
+            }
+        }
+        if (nbVoisinsOccupes == 4) {
+            return; 
+        }
         int bonusVitalite = 0;
-        if (plateau != null) {
-            Coordonnees[] voisins = voisines(coord, plateau.length);
-            for (Coordonnees i : voisins) {
-                Case caseVoisine = plateau[i.ligne][i.colonne];
-                boolean PlantePrésente = (caseVoisine.espece != Case.CAR_VIDE);
-                boolean PlanteJoueur = (caseVoisine.couleur == couleur);
-                if (PlantePrésente && PlanteJoueur) {
+        for (Coordonnees j : voisinsDirects) {
+            if (plateau[j.ligne][j.colonne].espece != Case.CAR_VIDE) {
+                if (plateau[j.ligne][j.colonne].couleur == couleur) {
                     bonusVitalite++;
                 }
             }
         }
         int vitalitePlante = 1 + bonusVitalite;
-        
-        if (couleur == Case.CAR_ROUGE) {
-            String action = "P" + coord.carLigne() + coord.carColonne() + ","
-                    + (vitalites.vitalitesRouge + vitalitePlante) + ","
-                    + (vitalites.vitalitesBleu);
-            actions.ajouterAction(action);
-        } else if (couleur == Case.CAR_BLEU) {
-            String action = "P" + coord.carLigne() + coord.carColonne() + ","
-                    + (vitalites.vitalitesRouge) + ","
-                    + (vitalites.vitalitesBleu + vitalitePlante);
-            actions.ajouterAction(action);
+
+        int perteRouge = 0;
+        int perteBleu = 0;
+
+        for (Coordonnees k : voisinsDirects) {
+            Case caseVoisine = plateau[k.ligne][k.colonne];
+
+            if (caseVoisine.espece != Case.CAR_VIDE) {
+                
+                Coordonnees[] voisinsDuVoisin = voisines(k, plateau.length);
+                int occupationVoisin = 0;
+
+                for (Coordonnees l : voisinsDuVoisin) {
+                    if (plateau[l.ligne][l.colonne].espece != Case.CAR_VIDE) {
+                        occupationVoisin++;
+                    }
+                }
+
+                if (occupationVoisin >= 3) {
+                    if (caseVoisine.couleur == Case.CAR_ROUGE) {
+                        perteRouge += caseVoisine.vitalite;
+                    } else if (caseVoisine.couleur == Case.CAR_BLEU) {
+                        perteBleu += caseVoisine.vitalite;
+                    }
+                }
+            }
         }
+
+        int scoreRouge = vitalites.vitalitesRouge - perteRouge;
+        int scoreBleu = vitalites.vitalitesBleu - perteBleu;
+
+        if (couleur == Case.CAR_ROUGE) {
+            scoreRouge += vitalitePlante;
+        } else {
+            scoreBleu += vitalitePlante;
+        }
+
+        String action = "P" + coord.carLigne() + coord.carColonne() + ","
+                + scoreRouge + "," + scoreBleu;
+        
+        actions.ajouterAction(action);
     }
-    
+
     /**
-     * 
+     *
      * @param coord
      * @param actions
      * @param vitalites
      * @param lig
      * @param col
-     * @param plateau 
+     * @param plateau
      */
     void ajoutActionCouper(Coordonnees coord, ActionsPossibles actions, Vitalites vitalites, int lig, int col, Case[][] plateau) {
         int BonusRouge = 0;
@@ -125,26 +164,25 @@ public class JoueurBiosphere7 implements IJoueurBiosphere7 {
             if (caseActive.espece != Case.CAR_VIDE && caseActive.vitalite < 9) {
                 if (caseActive.couleur == Case.CAR_ROUGE) {
                     BonusRouge++;
-                } else if (caseActive.couleur == Case.CAR_BLEU){
+                } else if (caseActive.couleur == Case.CAR_BLEU) {
                     BonusBleu++;
                 }
             }
         }
-        
+
         if (Case.CAR_ROUGE == plateau[lig][col].couleur) {
             String action = "C" + coord.carLigne() + coord.carColonne() + ","
                     + (vitalites.vitalitesRouge - plateau[lig][col].vitalite + BonusRouge) + ","
                     + (vitalites.vitalitesBleu + BonusBleu);
             actions.ajouterAction(action);
-        } else if (Case.CAR_BLEU == plateau[lig][col].couleur){
+        } else if (Case.CAR_BLEU == plateau[lig][col].couleur) {
             String action = "C" + coord.carLigne() + coord.carColonne() + ","
                     + (vitalites.vitalitesRouge + BonusRouge) + ","
                     + (vitalites.vitalitesBleu - plateau[lig][col].vitalite + BonusBleu);
             actions.ajouterAction(action);
         }
     }
-    
-    
+
     /**
      * Renvoie les coordonnées de la case suivante, en suivant une direction
      * donnée.
@@ -154,13 +192,13 @@ public class JoueurBiosphere7 implements IJoueurBiosphere7 {
      * @return les coordonnées de la case suivante
      */
     static Coordonnees suivante(Coordonnees c, Direction d) {
-        return new Coordonnees(c.ligne + Direction.mvtVertic(d), 
+        return new Coordonnees(c.ligne + Direction.mvtVertic(d),
                 c.colonne + Direction.mvtHoriz(d));
     }
-    
+
     /**
      * Retourne les coordonnées de toutes les cases voisines.
-     * 
+     *
      * @param coord coordonnées de la case considérée
      * @param taille taille du plateau (carré)
      * @return les coordonnées de toutes les cases voisines
