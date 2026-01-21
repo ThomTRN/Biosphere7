@@ -137,8 +137,42 @@ public class IABiosphere7 {
         // TODO : ici, on choisit aléatoirement n'importe quelle action possible
         // retournée par votre programme. À vous de faire un meilleur choix...
         //
-        MonTacheron monTacheron = new MonTacheron(couleur);
-        return monTacheron.actionChoisie(plateau, nbToursJeu);
+         String actionJouee = null;
+    int meilleurScore = -999;
+    for (int lig = 0; lig < Coordonnees.NB_LIGNES; lig++) {
+        for (int col = 0; col < Coordonnees.NB_COLONNES; col++) {
+            Coordonnees coord = new Coordonnees(lig, col);
+            Case c = plateau[lig][col];
+            if (!c.plantePresente()) {
+                int score = 0;
+                int voisinsMoi = 0;
+                for (Coordonnees v : voisines(coord).toList()) {
+                    Case cv = plateau[v.ligne][v.colonne];
+                    if (cv.plantePresente()) {
+                        if (cv.couleur == couleur) {
+                            score += 2;
+                            voisinsMoi++;
+                        } else {
+                            score -= 1;
+                        }
+                    }
+                }
+                if (voisinsMoi == 0 && nbToursJeu > 5) score -= 4;
+                if (score > meilleurScore) {
+                    meilleurScore = score;
+                    actionJouee = "P" + coord;
+                }
+            }
+            if (c.plantePresente() && c.couleur != couleur) {
+                int score = c.vitalite + 2;
+                if (score > meilleurScore) {
+                    meilleurScore = score;
+                    actionJouee = "C" + coord;
+                }
+            }
+        }
+    }
+    return (actionJouee != null) ? actionJouee : "ABANDON";
     }
 
     /**
