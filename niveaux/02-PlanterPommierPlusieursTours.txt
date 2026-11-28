@@ -1,0 +1,2 @@
+Planter sur un plateau quelconque.
+Chaque tour de jeu de ce niveau est constitué d'une action "planter un pommier". Il est interdit de planter un pommier sur une case non vide. Le nombre de tours de jeu est illimité.

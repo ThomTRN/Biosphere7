@@ -592,8 +592,372 @@ pour les deux premiers niveaux.
     <h2 id="ia">4. IA</h2>
 
 	<p>
-	  Cette partie sera accessible lors de la phase 2 du projet.
+	  <!-- Cette partie sera accessible lors de la phase 2 du projet. -->
+	  Pour cette deuxième phase du projet, vous allez devoir coder
+	  en binôme deux
+	  intelligences artificielles (IA) pour le niveau 6 de Biosphere7,
+	  c'est-à-dire des programmes qui simulent le comportement d'un joueur.
 	</p>
+
+	<h3>Règles du jeu</h3>
+
+	<p>
+	  Une partie démarre d'un plateau 
+	  dans lequel chaque joueur dispose des mêmes plantes :
+	  mêmes espèces et mêmes vitalités pour chaque plante.
+	  Seuls les emplacements diffèrent. Chaque joueur a entre 1 et 9 plantes.
+	  Ensuite chaque joueur effectue une action, alternativement,
+	  en commençant par le joueur rouge.
+	  Les actions autorisées sont celles du niveau 6.
+	</p>
+
+	<p>
+	  La partie s'arrête :
+	  <ul>
+		<li>
+		  dès qu'un joueur effectue une action non valide (par exemple
+		  planter sur une case non vide),
+		  auquel cas il est disqualifié&nbsp;; ou
+		</li>
+		<li>
+		  dès que 40 tours de jeux ont été effectués au total
+		  (20 actions pour chaque joueur), sans qu'il n'y ait eu de
+		  disqualification pendant ces tours.
+		</li>
+	  </ul>
+	  En particulier, la partie ne s'arrête pas si l'un des deux joueurs
+	  n'a plus de plantes sur le plateau&nbsp;: il pourra toujours en
+	  planter lors de sa prochaine action.
+	</p>
+
+	<p>
+	  En fin de partie, le vainqueur est celui qui possède
+	  le plus de points de vitalité sur le plateau.
+	  Il peut donc y avoir égalité.
+	  Chaque joueur se voit attribuer un nombre de points&nbsp;:
+	  <ul>
+		<li>
+		  S'il n'y a pas de disqualification, chaque joueur obtient le
+		  nombre de points suivants&nbsp;:
+		  <center>
+			40 + (points de vitalité de ses plantes) - (points de vitalité des plantes de son adversaire)
+		  </center>
+		</li>
+		<li>
+		  En cas de disqualification d'un joueur, celui-ci obtient -256 points.
+		  Son adversaire obtient le nombre de points correspondant à la formule
+		  ci-dessus, en prenant le plateau juste avant la disqualification.
+		</li>
+	  </ul>
+	</p>
+
+	<h3>Déroulement</h3>
+
+	<p>
+	  Vous allez devoir coder deux IA qui affronteront d'autres IA :
+	  <ul>
+		<li>
+		  une IA "tâcheron" qui joue de manière aléatoire et toujours correcte
+		  (jamais disqualifiée). Vous pourrez ainsi à tout moment tester
+		  votre IA contre un tâcheron en déposant votre code,
+		  comme expliqué ci-dessous.
+		</li>
+		<li>
+		  les IA "cadet", "aînée" et "ingénue" qui jouent également
+		  de manière correcte (jamais disqualifiée), avec chacune une
+		  stratégie légèrement meilleure que le tâcheron.
+		  Comme pour le tâcheron, vous pourrez à tout moment tester
+		  votre IA contre l'une de ces 3 IA.
+		</li>
+		<li>
+		  les IA de vos camarades lors de "simulations" quotidiennes,
+		  auxquelles vous pourrez participer si vous le souhaitez.
+		  Une simulation consiste en un tournoi où chaque participant
+		  affronte tous les autres, chacun à son tour,
+		  une fois comme joueur rouge et une fois comme joueur bleu.
+		  Chaque participant se voit attribuer comme score la
+		  somme des points gagnés dans chaque partie.
+		</li>
+	  </ul>
+	  Une fois le projet terminé, vous choisirez une de vos deux IA, et
+	  une <em>finale</em> aura lieu
+	  entre toutes ces IA. Cette finale consistera en plusieurs tournois
+	  (comme pour les simulations). Le classement se basera là aussi
+	  sur la somme des points récoltés par chacun.
+	</p>
+	<p>
+	  Vous pouvez réutiliser votre code de la phase 1 ou pas, à vous de voir.
+	</p>
+	
+	<h3>Code</h3>
+
+    <p>
+      Chacun des deux étudiants du binôme codera une IA et pourra la déposer
+      dans son répertoire de projet, comme expliqué plus bas.
+    </p>
+	<p>
+	  Vous coderez votre IA dans la classe <tt>IABiosphere7</tt>.
+	  Nous vous en fournissons une première version dans votre dossier
+	  <tt>depot/biosphere7</tt>.
+	</p>
+
+	<img src="img/schema-go.svg"/>
+	
+	<p>
+	  Cette classe <tt>IABiosphere7</tt> contient certains éléments
+	  pour communiquer avec le
+	  serveur (appelé <em>grand ordonnateur</em>), dont vous n'avez pas
+	  à vous soucier (et encore moins à modifier) :
+	  <ul>
+		<li>
+		  une méthode <tt>main()</tt> qui se connecte au serveur
+		  via la méthode <tt>connexion()</tt> puis
+		  lance la méthode <tt>toursDeJeu()</tt>.
+		  VOUS N'AVEZ PAS À LANCER LA MÉTHODE <tt>main()</tt>.
+		  Votre programme ne peut tourner que sur le serveur.
+		</li>
+		<li>
+		  des attributs <tt>hote</tt>, <tt>port</tt> et <tt>grandOrdo</tt>,
+		</li>
+		<li>
+		  un constructeur,
+		</li>
+		<li>
+		  une classe annexe <tt>TcpGrandOrdonnateur</tt>.
+		</li>
+	  </ul>
+	</p>
+
+	<p>
+	  <b>Le reste, par contre, est important</b> :
+	  <ul>
+		<li>
+		  l'attribut <tt>couleur</tt> vous donne la couleur de votre joueur
+		  dans la partie : 'R' si vous jouez rouge, 'B' si vous jouez bleu.
+		  Il est initialisé via le serveur, vous pouvez directement l'utiliser.
+		</li>
+		<li>
+		  la méthode <tt>toursDeJeu()</tt> gère la partie, et consiste
+		  principalement en une boucle qui, alternativement :
+		  <ul>
+			<li>
+			  reçoit les actions jouées par votre adversaire, et
+			</li>
+			<li>
+			  envoie vos actions (méthode <tt>jouer()</tt>, qui fait appel à <tt>actionChoisie()</tt>).
+			</li>
+		  </ul>
+		  Dans chacun des cas, le plateau est mis à jour via la méthode
+		  <tt>mettreAJour()</tt>.
+		</li>
+		<li>
+		  Notez que la disqualification d'un joueur est signalée
+		  à son adversaire par une action "Z"
+		  (au lieu de l'action réelle du joueur).
+		  Elle n'est pas signalée au joueur disqualifié,
+		  vous verrez donc que
+		  certains messages reçus après l'envoi des actions sont erronés,
+		  c'est normal (l'IA attend des actions de l'adversaire
+		  alors que la partie est finie).
+		</li>
+	  </ul>
+	</p>
+	<p>
+	  C'est donc <b>dans la méthode actionChoisie() de IABiosphere7 que vous coderez votre IA</b>.
+	  Pour l'instant le code présent dans cette méthode :
+	  <ul>
+		<li>
+		  crée une instance de la classe <tt>MonTacheron</tt>, et
+		  choisit l'action de cette IA.
+		</li>
+		<li>
+		  cette IA MonTacheron choisit aléatoirement une action parmi celles renvoyées
+		  par votre méthode <tt>actionsPossibles()</tt> dans <tt>JoueurBiosphere7</tt>.
+		</li>
+		<li>
+		  Ainsi, si vous avez codé correctement les règles du niveau 6, vous obtenez
+		  directement un tâcheron. Si vous avez codé des niveaux au-delà
+		  du niveau 6, il vous faudra reprendre le code de ce niveau.
+		</li>
+		<li>
+		  Maintenant, à vous de faire mieux... c'est-à-dire remplacer ce choix
+		  aléatoire par un choix plus judicieux.
+		  Vous n'êtes pas obligés de vous baser sur <tt>actionsPossibles()</tt>.
+		</li>
+	  </ul>
+	  Quelques règles supplémentaires :
+	  <ul>
+		<li>
+		  votre IA dispose de 2 secondes maximum pour renvoyer son action,
+		  en incluant le temps de communication avec le serveur.
+		</li>
+		<li>
+		  votre dépôt ne doit pas dépasser 1 Mo.
+		</li>
+	  </ul>
+	</p>
+    <p>
+      Enfin, la classe <tt>MonTacheron</tt> peut être lancée via
+      son <tt>main()</tt>.
+      Dans ce cas une partie est lancée entre votre IA (codée dans
+      <tt>IABiosphere7</tt>) et l'IA <tt>MonTacheron</tt>
+      (action possible choisie aléatoirement).
+      Cela permet de tester plus simplement (mais avec moins d'informations)
+      qu'en déposant sur le serveur.
+    </p>
+
+	<h3>Déposer pour tester</h3>
+
+	<p>
+	  Pour tester votre IA contre l'une des 4 IA fournies
+	  (tâcheron, cadet, aînée, ou ingénue)
+	  il faut tout d'abord
+	  configurer le fichier <tt>partie.xml</tt> de votre dépôt
+	  (voir le fichier <tt>partie_exemple.xml</tt> dans votre dépôt,
+	  qui doit vous servir de modèle) :
+	  <ul>
+		<li>
+		  choisissez votre couleur (rouge ou bleu) :
+		  dans la balise <tt>joueurs</tt>,
+		  le premier joueur est le rouge, et le second le bleu.
+		  Votre joueur est celui qui n'a pas d'attribut <tt>nom</tt>,
+		  et l'autre IA aura pour nom "tacheron", "cadet",
+		  "ainee" ou "ingenue".
+		  En intervertissant les 2 lignes <tt>joueur</tt>
+		  vous changez ainsi votre couleur.
+		</li>
+		<li>
+		  vous pouvez enfin préciser un nombre d'exécutions
+		  (c'est-à-dire de parties) désirées, entre 1 et 9.
+		</li>
+	  </ul>
+	</p>
+	
+	<p>
+	  Pour que votre code soit testé, il faut, dans votre dossier sur Remise :
+	  <ul>
+		<li>
+		  qu'un fichier <tt>depot/biosphere7/IABiosphere7.java</tt> soit présent (avec droits de lecture),
+		</li>
+		<li>
+		  qu'un fichier <tt>partie.xml</tt> soit présent (avec droits de lecture),
+		</li>
+		<li>
+		  qu'il n'y ait pas de fichier <tt>partie2.log</tt>
+		  (donc à supprimer pour lancer le test).
+		</li>
+	  </ul>
+	</p>
+
+	<p>
+	  Ensuite, comme pour la première phase, le serveur fera tourner votre IA
+	  comme configuré dans le fichier <tt>partie.xml</tt>, et :
+	  <ul>
+		<li>
+		  génèrera un fichier <tt>partie2.log</tt> dans votre répertoire
+		  (et non pas dans <tt>depot/</tt>),
+		  contenant ce que votre programme a écrit sur la sortie standard
+		  (<tt>System.out</tt>),
+		</li>
+		<li>
+		  génèrera un fichier <tt>resultats_Biosphere7_[date].txt</tt> par partie jouée,
+		  avec le résultat de la partie.
+		</li>
+		<li>
+		  Vous pouvez visualiser la partie en vous plaçant dans votre
+		  répertoire de projet, puis en lançant :
+		  <center>
+			<tt>./replay.sh resultats_Biosphere7_[date].txt 6</tt>
+		  </center>
+		  Vous pouvez modifier le délai (en ms) entre 2 actions en changeant la
+		  variable TEMPO de ce script.
+		</li>
+		<li>
+		  Si un problème est rencontré à la lecture de votre fichier <tt>partie.xml</tt>, alors un fichier <tt>erreurs-partie-xml.txt</tt> est généré et détaille le problème.
+		</li>
+	  </ul>
+	</p>
+
+	<h3>Simulation</h3>
+
+	<p>
+	  Les simulations auront lieu chaque nuit, à partir du moment où
+	  il y aura assez de participants.
+	  Les résultats sont visibles sur <a href="https://www.iut.u-bordeaux.fr/info-dev/biosphere7/simulations/simulation.html">cette page</a>.
+	  Le code considéré est celui que vous aurez déposé pour la simulation
+	  (voir ci-dessous), avant 22h. Le résultat de chaque simulation
+	  (classement, nombre de points par participant) sera diffusé le
+	  lendemain matin à 8h.
+	  L'historique des parties reste confidentiel, pour ne pas dévoiler
+	  les stratégies de chacun.
+	</p>
+
+	<p>
+	  Chaque simulation est indépendante de la précédente
+	  (les scores sont remis à zéro)
+	  et vous permet de mesurer votre IA à celle des autres.
+	  La participation aux simulations fait partie de l'évaluation
+	  (voir ci-dessous).
+	</p>
+
+	<p>
+	  Pour participer à une simulation, copiez simplement dans
+	  le répertoire <tt>simulation</tt> votre répertoire <tt>biosphere7</tt>
+	  contenant vos classes Java.
+	</p>
+
+	<h3>Rapport</h3>
+
+	<p>
+	  Vous devrez remettre sur Moodle un rapport (par binôme) de 4 pages maximum
+	  dont voici le contenu (noté sur 10 points)&nbsp;:
+	  <ul>
+	    <li>
+	      <em>Présentation des IA</em> (2 pages, sur 5 points).
+	      <p>
+		Expliquez chacune des deux IA,
+		c'est-à-dire quelles tactiques
+		et/ou stratégies sont mises en oeuvre.
+		En d'autres termes, quelles sont les idées derrière chaque IA&nbsp;?
+		Vous ne devez pas décrire <em>comment</em> elles ont été mises
+		en oeuvre. Ainsi votre rapport n'évoquera pas la structure de votre code,
+		le découpage fonctionnel, les structures de données, etc.
+		Par contre vous préciserez si vous avez réutilisé le code 
+		de la phase 1.
+	      </p>
+	    </li>
+	    <li>
+	      <em>Choix de l'IA</em> (1 page, sur 3 points).
+	      <p>
+		Justifiez votre choix de conserver l'IA que vous avez choisie.
+		Pour cela, comparez leurs performances lors des tests contre 
+		les autres IA (tâcheron, simulations, etc).
+	      </p>
+	    </li>
+	    <li>
+	      <em>Portfolio</em> (1 page : 5 lignes maxi + captures, sur 2 points).
+	      <p>
+		Proposez, en 5 lignes maximum pour <b>chacun</b> des membres du binôme,
+		un contenu pour votre portfolio.
+		Ce texte doit décrire succintement les deux phases du projet
+		Biosphere7, vos contributions, du code initial à votre code
+		final, en insistant sur les points essentiels 
+		que vous avez découverts,
+		ou sur lesquels vous avez progressé.
+		Ne présentez pas "ce qui vous a plu"
+		mais plutôt "ce que vous avez réussi".
+		Intégrez une ou deux captures d'écran, mais pas de code.
+	      </p>
+	    </li>
+	  </ul>
+	</p>
+
+	<p>
+	  Vous devez vous limiter à ce que vous avez codé.
+	  Vous ne devez pas évoquer d'autres idées que vous n'auriez pas
+	  mises en oeuvre.
+	</p>
+	
 	
     <h2 id="evaluation">5. Évaluation</h2>
 

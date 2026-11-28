@@ -1,0 +1,3 @@
+Couper une plante, avec boost
+Il est toujours possible de couper une plante, sur une case où une plante est présente, quelle que soit sa couleur. Dans ce cas la plante disparait, et désormais chaque case voisine contenant une plante voit la vitalité de sa plante incrémenter de 1, dans la limite de 9 (vitalité maximale). 
+Par "case voisine", on désigne les cases jouxtant la case de départ, dans l'une des 4 directions cardinales (Nord, Sud, Est, Ouest). Cela correspond donc à 4 cases au maximum (mais, par exemple, seulement 2 cases voisines si la case de départ est un coin du plateau).

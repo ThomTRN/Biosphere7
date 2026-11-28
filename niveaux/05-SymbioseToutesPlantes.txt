@@ -1,0 +1,4 @@
+Symbiose (première partie)
+Les variétés de plantes ont été sélectionnées pour leur capacité à vivre en symbiose, au sein d'une même variété.
+
+Ainsi, la vitalité d'une plante, quand on la plante, vaut désormais 1 + (le nombre de cases voisines avec une plante).

@@ -1,0 +1,2 @@
+Planter sur un plateau vide (une seule action).
+Une partie de ce niveau n'est constituée que d'un tour de jeu, dans lequel le joueur rouge peut simplement planter un pommier.

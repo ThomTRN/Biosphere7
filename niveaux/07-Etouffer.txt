@@ -1,0 +1,10 @@
+Etouffer une plante
+Il n'est pas possible de planter un pommier sur une case qui dispose de 4 cases voisines déjà occupées par une plante (auquel cas elle étoufferait).
+
+De plus, si, lorsqu'on plante un pommier, une des cases du plateau devient entourée de 4 cases voisines occupées par une plante, celle-ci étouffe et disparait du plateau.
+
+Cet effet est local à l'endroit où l'on plante un pommier : si une case du plateau était entourée ailleurs sur le plateau, alors elle n'est pas étouffée. Il y a donc au plus 3 plantes étouffées lors d'une plantation (puisqu'il ne peut pas y avoir 4 plantes voisines).
+
+Les cases situées sur les bords ne peuvent donc pas être entourées (il faut 4 cases voisines).
+
+Notez que la symbiose (introduite dans les niveaux précédents) est mesurée sur le plateau avant toute action, donc en particulier avant tout étouffement. Ainsi, si un joueur plante un arbre à côté de l'un des siens et l'étouffe, il aura tout de même une vitalité de 2, et l'autre sera bien étouffé.

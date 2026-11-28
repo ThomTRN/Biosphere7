@@ -1,0 +1,4 @@
+Symbiose (deuxième partie)
+Les variétés choisies par chaque consortium sont différentes.
+
+Par conséquent, la vitalité d'une plante, quand on la plante, vaut désormais 1 + (le nombre de cases voisines avec une plante *du joueur courant*). Il s'agit de la seule différence avec le niveau précédent.

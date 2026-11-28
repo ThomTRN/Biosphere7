@@ -1,0 +1,4 @@
+Couper une plante
+Il est possible de couper une plante. Cette action n'est possible que sur une case où une plante est présente (quelle que soit sa couleur). Dans ce cas la plante disparait.
+
+Une telle action est encodée par la lettre 'C'. Ainsi, "CfH,12,2" décrit l'action de couper la plante située en (f,H), et, après avoir coupé cette plante, il reste 12 points de vitalité pour les rouges et 2 pour les bleus.

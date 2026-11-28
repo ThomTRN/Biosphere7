@@ -1,0 +1,14 @@
+Fertiliser
+Plusieurs espèces de plantes sont désormais disponibles. Elles sont regroupées en catégories :
+- arbres : Pommier, Sureau
+- arbustes : framBoisier
+- légumes : pommes De terre, Tomates, Haricots
+Les lettres majuscules désignent les actions correspondantes. Ainsi "HaL,9,5" désigne l'action de planter un pied de haricots en (a,L), qui aura une vitalité de 1, et les vitalités sur le plateau après cette action seront de 9 pour les rouges et 5 pour les bleus.
+
+Les actions de symbiose et d'étouffement ne tiennent pas compte de l'espèce de la plante (ni de sa catégorie). Par exemple, une plante ne peut être plantée si elle est entourée de 4 plantes voisines (quelles que soient leur couleur ou leur espèce), et planter un framboisier ayant pour uniques voisins un sureau et un pommier, tous deux de la couleur du joueur, lui donne une vitalité initiale de 3.
+
+Une nouvelle action est également disponible : la fertilisation (désignée par la lettre "F"). Cette action correspond à l'ajout de fertilisant (compost, paillis...) sur la case désignée, et a pour effet d'augmenter la vitalité de la plante sur cette case, en fonction de sa catégorie :
+- arbres : + 1 point
+- arbustes : + 2 points
+- légumes : + 3 points
+La fertilisation est possible sur toutes les cases possédant une plante (quelle que soit sa couleur), mais reste limitée à 9. Ainsi, si une case possède un pied de tomates de vitalité 7, sa vitalité après fertilisation sera de 9. Fertiliser une plante de vitalité 9 est autorisé mais sans effet.
